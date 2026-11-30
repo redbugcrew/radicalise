@@ -6,11 +6,14 @@ interface CircleInputProps {
   placeholder?: string
   description?: string
   withAsterisk?: boolean
+  onlyIfMultiple?: boolean
 }
 
-export default function CircleInput({ label, description, placeholder, ...rest }: CircleInputProps) {
+export default function CircleInput({ label, description, placeholder, onlyIfMultiple, ...rest }: CircleInputProps) {
   const circles = useAppSelector((state) => state.circles.rootCircles)
   const data = circles.map((circle) => ({ value: circle.id, label: circle.name }))
+
+  if (circles.length <= 1 && onlyIfMultiple) return null
 
   return <Select label={label} description={description} placeholder={placeholder ?? "Pick a circle"} data={data} {...rest} />
 }

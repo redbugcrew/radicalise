@@ -1,5 +1,5 @@
 import { useForm } from "@mantine/form"
-import { Button, Stack, TextInput } from "@mantine/core"
+import { Button, Select, Stack, TextInput } from "@mantine/core"
 import { PeerRoleDistributionType, type Circle, type PeerRole } from "../../../api/Api"
 import { CircleInput } from "../../circles"
 
@@ -7,7 +7,8 @@ export interface RoleFormData {
   id: number
   name: string
   summary: string
-  circle_id: number | null
+  circle_id: number
+  distribution_type: PeerRoleDistributionType
 }
 
 interface PeerRolesFormProps {
@@ -15,13 +16,6 @@ interface PeerRolesFormProps {
   value?: PeerRole | null
   submitText?: string
   onSubmit: (data: PeerRole) => Promise<void>
-}
-
-const defaultRole: RoleFormData = {
-  id: -1,
-  name: "",
-  summary: "",
-  circle_id: null,
 }
 
 function formDataToPeerRole(data: RoleFormData, defaultCircleId: number): PeerRole {
@@ -36,11 +30,14 @@ export default function NewRoleForm({ submitText, onSubmit, defaultCircle }: Pee
   const form = useForm<RoleFormData>({
     mode: "controlled",
     initialValues: {
-      ...defaultRole,
+      id: -1,
+      name: "",
+      summary: "",
+      circle_id: defaultCircle.id,
+      distribution_type: PeerRoleDistributionType.RandomPairs,
     },
     validate: {
       name: (value) => (value && value.trim().length > 0 ? null : "Name is required"),
-      circle_id: (value) => (value ? null : "Circle is required"),
     },
   })
 
@@ -69,8 +66,17 @@ export default function NewRoleForm({ submitText, onSubmit, defaultCircle }: Pee
             label="Circle"
             description="The circle that this role is used within"
             key="circle_id"
-            withAsterisk
+            onlyIfMultiple
             {...form.getInputProps("circle_id")}
+          />
+
+          <Select
+            label="Distribution type"
+            description="How do we assign these roles?"
+            placeholder="I guess pick one of these?"
+            data={Object.values(PeerRoleDistributionType)}
+            key="distribution_type"
+            {...form.getInputProps("distribution_type")}
           />
         </Stack>
         <Button type="submit" loading={form.submitting}>
