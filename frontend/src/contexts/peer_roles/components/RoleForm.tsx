@@ -1,16 +1,17 @@
 import { useForm } from "@mantine/form"
 import { Button, Stack, TextInput } from "@mantine/core"
+import { PeerRoleDistributionType, type PeerRole } from "../../../api/Api"
 
 export interface RoleFormData {
   id: number
-  name: string | null
+  name: string
   summary: string
 }
 
 interface PeerRolesFormProps {
-  value?: RoleFormData | null //Todo: add NewRole to Api.ts (see CalanderEvent for model)
+  value?: PeerRole | null
   submitText?: string
-  onSubmit: (data: RoleFormData) => Promise<void>
+  onSubmit: (data: PeerRole) => Promise<void>
 }
 
 const defaultRole: RoleFormData = {
@@ -19,20 +20,30 @@ const defaultRole: RoleFormData = {
   summary: "",
 }
 
-export default function NewRoleForm({ value, submitText, onSubmit }: PeerRolesFormProps) {
+function formDataToPeerRole(data: RoleFormData): PeerRole {
+  return {
+    ...data,
+    circle_id: -1,
+    project_id: -1,
+    distribution_type: PeerRoleDistributionType.RandomPairs,
+  }
+}
+
+export default function NewRoleForm({ submitText, onSubmit }: PeerRolesFormProps) {
   const form = useForm<RoleFormData>({
     mode: "controlled",
     initialValues: {
       ...defaultRole,
-      ...value,
     },
     validate: {
       name: (value) => (value && value.trim().length > 0 ? null : "Name is required"),
     },
   })
 
+  const submitConverted = (data: RoleFormData) => onSubmit(formDataToPeerRole(data))
+
   return (
-    <form onSubmit={form.onSubmit(onSubmit, (errors) => console.log("Form submission errors:", errors))}>
+    <form onSubmit={form.onSubmit(submitConverted, (errors) => console.log("Form submission errors:", errors))}>
       <Stack gap="lg">
         <Stack gap="md">
           <TextInput

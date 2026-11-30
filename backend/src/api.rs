@@ -20,6 +20,7 @@ pub fn private_project_api_router() -> OpenApiRouter {
         .nest("/circles", crate::circles::router())
         .nest("/invitations", crate::invitations::router())
         .nest("/my_person", crate::my_person::router())
+        .nest("/peer_roles", crate::peer_roles::router())
 }
 
 pub fn public_api_router() -> OpenApiRouter {

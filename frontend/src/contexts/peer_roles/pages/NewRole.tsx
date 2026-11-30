@@ -1,21 +1,28 @@
 import { Container, Title, Stack } from "@mantine/core"
-import RoleForm, { type RoleFormData } from "../components/RoleForm"
+import RoleForm from "../components/RoleForm"
+import { getApi } from "../../../api"
+import { handleAppEvents, useAppSelector } from "../../../store"
+import type { PeerRole } from "../../../api/Api"
+import { useNavigate } from "react-router-dom"
 
 export default function NewRole() {
-  //const navigate = useNavigate();
+  const navigate = useNavigate()
+  const projectId = useAppSelector((state) => state.project?.id)
 
-  const handleSubmit = async (data: RoleFormData): Promise<void> => {
+  if (!projectId) return null
+
+  const handleSubmit = async (data: PeerRole): Promise<void> => {
     console.log("handling form result", data)
-    //return getApi()
-    //  .api.createNewRole(data)
-    //  .then((response) => {
-    //    handleAppEvents(response.data);
-    //    navigate("/peer_roles");
-    //  })
-    //  .catch((error) => {
-    //    console.error("Error creating role:", error);
-    //  });
-  } // These lines can replace the console.log line once the createNewRol api endpoint has been set up
+    return getApi()
+      .api.createPeerRole(projectId, data)
+      .then((response) => {
+        handleAppEvents(response.data)
+        navigate("..")
+      })
+      .catch((error) => {
+        console.error("Error creating role:", error)
+      })
+  }
 
   return (
     <Container>

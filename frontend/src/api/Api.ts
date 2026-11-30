@@ -616,7 +616,7 @@ export class HttpClient<SecurityDataType = unknown> {
 
 /**
  * @title radicalise
- * @version 1.7.2
+ * @version 1.7.5
  * @license
  */
 export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDataType> {
@@ -1080,6 +1080,22 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @name CreatePeerRole
+     * @request POST:/api/projects/{project_id}/peer_roles
+     */
+    createPeerRole: (projectId: number, data: PeerRole, params: RequestParams = {}) =>
+      this.request<AppEvent[], string>({
+        path: `/api/projects/${projectId}/peer_roles`,
+        method: "POST",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
      * @name UpdatePerson
      * @request PUT:/api/projects/{project_id}/people/{person_id}
      */
@@ -1090,6 +1106,19 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
         body: data,
         type: ContentType.Json,
         format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
+     * @name HealthCheck
+     * @request GET:/api/public/health
+     */
+    healthCheck: (params: RequestParams = {}) =>
+      this.request<string, any>({
+        path: `/api/public/health`,
+        method: "GET",
         ...params,
       }),
 
