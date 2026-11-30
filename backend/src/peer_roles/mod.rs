@@ -1,5 +1,6 @@
 use axum::{Extension, extract::Path, http::StatusCode, response::IntoResponse};
 use sqlx::SqlitePool;
+use tracing::info;
 use utoipa_axum::{router::OpenApiRouter, routes};
 
 use crate::{
@@ -40,5 +41,7 @@ async fn create_peer_role(
     auth_session: AuthSession,
     axum::extract::Json(data): axum::extract::Json<PeerRole>,
 ) -> impl IntoResponse {
+    info!("Creating peer role: {:?}", data);
+
     (StatusCode::BAD_REQUEST, "Not implemented".to_string())
 }

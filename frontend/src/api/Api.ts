@@ -409,8 +409,6 @@ export interface PeerRole {
   /** @format int64 */
   max_intervals?: number | null
   name: string
-  /** @format int64 */
-  project_id: number
   summary?: string | null
 }
 

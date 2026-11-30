@@ -8,6 +8,7 @@ import { useNavigate } from "react-router-dom"
 export default function NewRole() {
   const navigate = useNavigate()
   const projectId = useAppSelector((state) => state.project?.id)
+  const defaultCircle = useAppSelector((state) => state.circles.rootCircles[0])
 
   if (!projectId) return null
 
@@ -28,7 +29,7 @@ export default function NewRole() {
     <Container>
       <Stack mb="md">
         <Title order={1}>New Role</Title>
-        <RoleForm onSubmit={handleSubmit} />
+        <RoleForm onSubmit={handleSubmit} defaultCircle={defaultCircle} />
       </Stack>
     </Container>
   )

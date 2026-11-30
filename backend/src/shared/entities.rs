@@ -557,7 +557,6 @@ pub enum PeerRoleDistributionType {
 pub struct PeerRole {
     pub id: i64,
     pub name: String,
-    pub project_id: i64,
     pub circle_id: i64,
     pub distribution_type: PeerRoleDistributionType,
     pub summary: Option<String>,
