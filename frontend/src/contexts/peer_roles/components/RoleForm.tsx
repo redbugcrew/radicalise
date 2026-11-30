@@ -1,5 +1,5 @@
 import { useForm } from "@mantine/form"
-import { Button, Select, Stack, TextInput } from "@mantine/core"
+import { Button, NumberInput, Select, Stack, TextInput } from "@mantine/core"
 import { PeerRoleDistributionType, type Circle, type PeerRole } from "../../../api/Api"
 import { CircleInput } from "../../circles"
 
@@ -9,6 +9,7 @@ export interface RoleFormData {
   summary: string
   circle_id: number
   distribution_type: PeerRoleDistributionType
+  max_intervals?: number | null
 }
 
 interface PeerRolesFormProps {
@@ -77,6 +78,13 @@ export default function NewRoleForm({ submitText, onSubmit, defaultCircle }: Pee
             data={Object.values(PeerRoleDistributionType)}
             key="distribution_type"
             {...form.getInputProps("distribution_type")}
+          />
+
+          <NumberInput
+            label="Max Intervals (optional)"
+            description="The maximum number of intervals in a row that peers can stay matched for"
+            key="max_intervals"
+            {...form.getInputProps("max_intervals")}
           />
         </Stack>
         <Button type="submit" loading={form.submitting}>
