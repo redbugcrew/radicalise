@@ -37,8 +37,7 @@ import "@mantine/core/styles.css"
 import "@mantine/dates/styles.css"
 import "@mantine/notifications/styles.css"
 import { Circles, EditCircle, NewCircle } from "./contexts/circles"
-import { PeerRoles } from "./contexts/peer_roles"
-import NewRole from "./contexts/peer_roles/pages/NewRole"
+import { PeerRoles, NewPeerRole, EditPeerRole } from "./contexts/peer_roles"
 import { EditProject, NewProject } from "./contexts/projects"
 import { Crews, EditCrew, NewCrew, EditCrewStatus } from "./contexts/crews"
 //import NewRole from "./contexts/peer_roles/pages/NewRole";
@@ -201,7 +200,11 @@ const router = createBrowserRouter([
                       },
                       {
                         path: "new",
-                        element: <NewRole />,
+                        element: <NewPeerRole />,
+                      },
+                      {
+                        path: ":peerRoleId/edit",
+                        element: <EditPeerRole />,
                       },
                     ],
                   },

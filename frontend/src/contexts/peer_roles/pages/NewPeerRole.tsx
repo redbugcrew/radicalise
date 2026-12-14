@@ -5,7 +5,7 @@ import { handleAppEvents, useAppSelector } from "../../../store"
 import type { PeerRole } from "../../../api/Api"
 import { useNavigate } from "react-router-dom"
 
-export default function NewRole() {
+export default function NewPeerRole() {
   const navigate = useNavigate()
   const projectId = useAppSelector((state) => state.project?.id)
   const defaultCircle = useAppSelector((state) => state.circles.rootCircles[0])
