@@ -1,12 +1,16 @@
-use axum::{Extension, extract::Path, http::StatusCode, response::IntoResponse};
+use axum::{Extension, Json, extract::Path, http::StatusCode, response::IntoResponse};
 use sqlx::SqlitePool;
 use tracing::info;
 use utoipa_axum::{router::OpenApiRouter, routes};
 
 use crate::{
     auth::auth_backend::AuthSession,
+    peer_roles::{events::PeerRolesEvent, peer_roles_repo::insert_peer_role},
     realtime::RealtimeState,
-    shared::{entities::PeerRole, events::AppEvent},
+    shared::{
+        entities::{PeerRole, ProjectId},
+        events::AppEvent,
+    },
 };
 
 pub use self::assignments::{AssignPeerRolesError, assign_interval_peer_roles};
@@ -14,6 +18,7 @@ pub use self::assignments::{AssignPeerRolesError, assign_interval_peer_roles};
 mod algorithms;
 mod assignments;
 pub mod enrollments_repo;
+pub mod events;
 mod match_results;
 pub mod peer_roles_repo;
 
@@ -41,7 +46,26 @@ async fn create_peer_role(
     auth_session: AuthSession,
     axum::extract::Json(data): axum::extract::Json<PeerRole>,
 ) -> impl IntoResponse {
-    info!("Creating peer role: {:?}", data);
+    let project_id = ProjectId::new(project_id);
+    info!("Creating peer role: {:?} for project {:?}", data, project_id);
 
-    (StatusCode::BAD_REQUEST, "Not implemented".to_string())
+    match insert_peer_role(&data, project_id, &pool).await {
+        Ok(peer_role) => {
+            let event = broadcast_peer_role_update_event(auth_session, &realtime_state, peer_role).await;
+            (StatusCode::OK, Json(vec![event])).into_response()
+        }
+        Err(err) => {
+            tracing::error!("Failed to create peer role: {}", err);
+            (StatusCode::INTERNAL_SERVER_ERROR, "Failed to create peer role").into_response()
+        }
+    }
+}
+
+async fn broadcast_peer_role_update_event(auth_session: AuthSession, realtime_state: &RealtimeState, peer_role: PeerRole) -> AppEvent {
+    let event = AppEvent::PeerRolesEvent(PeerRolesEvent::PeerRoleUpdated(peer_role));
+    let realtime_state = realtime_state.clone();
+
+    realtime_state.broadcast_app_event(Some(auth_session), event.clone()).await;
+
+    event
 }

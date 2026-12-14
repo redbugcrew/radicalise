@@ -13,6 +13,7 @@ pub enum AppEvent {
     CalendarEventsEvent(crate::calendar_events::events::CalendarEventsEvent),
     CalendarEventAttendancesEvent(crate::calendar_event_attendances::events::CalendarEventAttendancesEvent),
     CirclesEvent(crate::circles::events::CirclesEvent),
+    PeerRolesEvent(crate::peer_roles::events::PeerRolesEvent),
 }
 
 #[derive(Serialize, Deserialize, ToSchema, Debug, Clone)]

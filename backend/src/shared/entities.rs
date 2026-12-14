@@ -546,11 +546,36 @@ pub struct CalendarEventAttendance {
     pub actual: Option<bool>,
 }
 
-#[derive(Serialize, Deserialize, ToSchema, Debug, Clone, sqlx::Decode)]
+#[derive(Serialize, Deserialize, ToSchema, Debug, Clone, sqlx::Type)]
 pub enum PeerRoleDistributionType {
     RandomPairs,
     RotatedPairs,
     StickyUnidirectional,
+}
+
+impl FromStr for PeerRoleDistributionType {
+    type Err = ();
+
+    fn from_str(s: &str) -> Result<Self, Self::Err> {
+        match s {
+            "RandomPairs" => Ok(PeerRoleDistributionType::RandomPairs),
+            "RotatedPairs" => Ok(PeerRoleDistributionType::RotatedPairs),
+            "StickyUnidirectional" => Ok(PeerRoleDistributionType::StickyUnidirectional),
+            _ => Err(()),
+        }
+    }
+}
+
+impl From<String> for PeerRoleDistributionType {
+    fn from(value: String) -> Self {
+        match PeerRoleDistributionType::from_str(&value) {
+            Ok(status) => status,
+            Err(e) => {
+                warn!("Parsing invalid PeerRoleDistributionType {} gives error: {:?}", value, e);
+                PeerRoleDistributionType::RandomPairs
+            }
+        }
+    }
 }
 
 #[derive(Serialize, Deserialize, ToSchema, Debug, Clone)]
