@@ -16,10 +16,16 @@ const peerRolesSlice = createSlice({
       })
       return newState
     },
+    peerRoleUpdated: (state: PeerRolesObjectMap, action: PayloadAction<PeerRole>) => {
+      const peerRole = action.payload
+
+      state[peerRole.id] = peerRole
+      return state
+    },
   },
 })
 
-export const { peerRolesLoaded } = peerRolesSlice.actions
+export const { peerRolesLoaded, peerRoleUpdated } = peerRolesSlice.actions
 
 // Export the slice reducer as the default export
 export default peerRolesSlice.reducer

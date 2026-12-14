@@ -14,7 +14,7 @@ import crewsReducer, { crewsLoaded, crewUpdated } from "./crews"
 import eventTemplatesReducer, { eventTemplatesLoaded, eventTemplateUpdated } from "./event_templates"
 import eventsReducer, { eventsLoaded, eventUpdated, singleAttendanceUpdate } from "./events"
 import meReducer, { meLoaded } from "./me"
-import peerRolesReducer, { peerRolesLoaded } from "./peer_roles"
+import peerRolesReducer, { peerRolesLoaded, peerRoleUpdated } from "./peer_roles"
 import { getApi } from "../api"
 import { redirect } from "react-router-dom"
 import type {
@@ -28,6 +28,7 @@ import type {
   MeEvent,
   PeopleEvent,
   CirclesEvent,
+  PeerRolesEvent,
 } from "../api/Api"
 
 const store = configureStore({
@@ -182,6 +183,12 @@ export async function handleCirclesEvent(event: CirclesEvent) {
   }
 }
 
+export async function handlePeerRolesEvent(event: PeerRolesEvent) {
+  if (event.PeerRoleUpdated) {
+    store.dispatch(peerRoleUpdated(event.PeerRoleUpdated))
+  }
+}
+
 export async function handleAppEvent(event: AppEvent) {
   console.log("Handling AppEvent:", event)
 
@@ -203,6 +210,8 @@ export async function handleAppEvent(event: AppEvent) {
     handleCalendarEventAttendancesEvent(event.CalendarEventAttendancesEvent)
   } else if ("CirclesEvent" in event && event.CirclesEvent) {
     handleCirclesEvent(event.CirclesEvent)
+  } else if ("PeerRolesEvent" in event && event.PeerRolesEvent) {
+    handlePeerRolesEvent(event.PeerRolesEvent)
   } else {
     console.warn("Unknown event type:", event)
   }

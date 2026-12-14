@@ -92,6 +92,9 @@ export type AppEvent =
   | {
       CirclesEvent: CirclesEvent
     }
+  | {
+      PeerRolesEvent: PeerRolesEvent
+    }
 
 export interface CalendarEvent {
   attendances?: CalendarEventAttendance[] | null
@@ -410,6 +413,10 @@ export interface PeerRole {
   max_intervals?: number | null
   name: string
   summary?: string | null
+}
+
+export type PeerRolesEvent = {
+  PeerRoleUpdated: PeerRole
 }
 
 export type PeopleEvent = {
