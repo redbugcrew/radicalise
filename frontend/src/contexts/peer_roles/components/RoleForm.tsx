@@ -1,5 +1,5 @@
 import { useForm } from "@mantine/form"
-import { Button, NumberInput, Select, Stack, TextInput } from "@mantine/core"
+import { Button, Fieldset, NumberInput, Select, Stack, TextInput } from "@mantine/core"
 import { PeerRoleDistributionType, type Circle, type PeerRole } from "../../../api/Api"
 import { CircleInput } from "../../circles"
 
@@ -10,6 +10,7 @@ export interface RoleFormData {
   circle_id: number
   distribution_type: PeerRoleDistributionType
   max_intervals?: number | null
+  constrained_by_id?: number | null
 }
 
 interface PeerRolesFormProps {
@@ -43,6 +44,10 @@ export default function NewRoleForm({ submitText, onSubmit, defaultCircle }: Pee
   })
 
   const submitConverted = (data: RoleFormData) => onSubmit(formDataToPeerRole(data, defaultCircle.id))
+
+  const supportsMaxIntervals = form.values.distribution_type == PeerRoleDistributionType.StickyUnidirectional
+  const supportsConstrainedBy = form.values.distribution_type == PeerRoleDistributionType.StickyUnidirectional
+  const showAdvanced = supportsMaxIntervals || supportsConstrainedBy
 
   return (
     <form onSubmit={form.onSubmit(submitConverted, (errors) => console.log("Form submission errors:", errors))}>
@@ -80,12 +85,29 @@ export default function NewRoleForm({ submitText, onSubmit, defaultCircle }: Pee
             {...form.getInputProps("distribution_type")}
           />
 
-          <NumberInput
-            label="Max Intervals (optional)"
-            description="The maximum number of intervals in a row that peers can stay matched for"
-            key="max_intervals"
-            {...form.getInputProps("max_intervals")}
-          />
+          {showAdvanced && (
+            <Fieldset legend="Advanced">
+              <Stack gap="md">
+                {supportsMaxIntervals && (
+                  <NumberInput
+                    label="Max Intervals (optional)"
+                    description="The maximum number of intervals in a row that peers can stay matched for"
+                    key="max_intervals"
+                    {...form.getInputProps("max_intervals")}
+                  />
+                )}
+
+                {supportsConstrainedBy && (
+                  <Select
+                    label="Constrained By (optional)"
+                    description="Don't match people who are already matched by this other peer role"
+                    key="constrained_by_id"
+                    {...form.getInputProps("constrained_by_id")}
+                  />
+                )}
+              </Stack>
+            </Fieldset>
+          )}
         </Stack>
         <Button type="submit" loading={form.submitting}>
           {submitText || "Create role"}
