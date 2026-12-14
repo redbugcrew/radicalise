@@ -19,7 +19,7 @@ export default function EditPeerRole() {
   const handleSubmit = async (data: PeerRole): Promise<void> => {
     console.log("handling form result", data)
     return getApi()
-      .api.createPeerRole(projectId, data)
+      .api.updatePeerRole(projectId, peerRoleIdNum, data)
       .then((response) => {
         handleAppEvents(response.data)
         navigate("..")

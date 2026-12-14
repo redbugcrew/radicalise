@@ -8,7 +8,7 @@ interface PeerRolesTableProps {
 
 export default function PeerRolesTable({ peerRoles }: PeerRolesTableProps) {
   const rows = peerRoles.map((role) => (
-    <Table.Tr key={role.name}>
+    <Table.Tr key={role.id}>
       <Table.Td>{role.name}</Table.Td>
       <Table.Td>{role.summary}</Table.Td>
       <Table.Td>{role.distribution_type}</Table.Td>

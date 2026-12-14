@@ -1101,6 +1101,22 @@ export class Api<SecurityDataType extends unknown> extends HttpClient<SecurityDa
     /**
      * No description
      *
+     * @name UpdatePeerRole
+     * @request PUT:/api/projects/{project_id}/peer_roles/{peer_role_id}
+     */
+    updatePeerRole: (projectId: number, peerRoleId: number, data: PeerRole, params: RequestParams = {}) =>
+      this.request<AppEvent[], string>({
+        path: `/api/projects/${projectId}/peer_roles/${peerRoleId}`,
+        method: "PUT",
+        body: data,
+        type: ContentType.Json,
+        format: "json",
+        ...params,
+      }),
+
+    /**
+     * No description
+     *
      * @name UpdatePerson
      * @request PUT:/api/projects/{project_id}/people/{person_id}
      */

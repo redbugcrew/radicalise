@@ -98,8 +98,8 @@ async fn update_circle(
                     .into_response();
             }
 
-            tracing::error!("Failed to create circle: {}", err);
-            (StatusCode::INTERNAL_SERVER_ERROR, "Failed to create circle").into_response()
+            tracing::error!("Failed to update circle: {}", err);
+            (StatusCode::INTERNAL_SERVER_ERROR, "Failed to update circle").into_response()
         }
     }
 }
