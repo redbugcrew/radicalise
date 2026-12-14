@@ -6,7 +6,7 @@ import { CircleInput } from "../../circles"
 export interface RoleFormData {
   id: number
   name: string
-  summary: string
+  summary?: string | null
   circle_id: number
   distribution_type: PeerRoleDistributionType
   max_intervals?: number | null
@@ -24,20 +24,27 @@ function formDataToPeerRole(data: RoleFormData, defaultCircleId: number): PeerRo
   return {
     ...data,
     circle_id: data.circle_id ?? defaultCircleId,
-    distribution_type: PeerRoleDistributionType.RandomPairs,
   }
 }
 
-export default function NewRoleForm({ submitText, onSubmit, defaultCircle }: PeerRolesFormProps) {
+function peerRoleToFormData(peerRole: PeerRole): RoleFormData {
+  return {
+    ...peerRole,
+  }
+}
+
+export default function PeerRoleForm({ submitText, onSubmit, defaultCircle, value }: PeerRolesFormProps) {
+  const defaultValues = {
+    id: -1,
+    name: "",
+    summary: "",
+    circle_id: defaultCircle.id,
+    distribution_type: PeerRoleDistributionType.RandomPairs,
+  }
+
   const form = useForm<RoleFormData>({
     mode: "controlled",
-    initialValues: {
-      id: -1,
-      name: "",
-      summary: "",
-      circle_id: defaultCircle.id,
-      distribution_type: PeerRoleDistributionType.RandomPairs,
-    },
+    initialValues: value ? peerRoleToFormData(value) : defaultValues,
     validate: {
       name: (value) => (value && value.trim().length > 0 ? null : "Name is required"),
     },

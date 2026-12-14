@@ -1,5 +1,5 @@
 import { Container, Title, Stack } from "@mantine/core"
-import RoleForm from "../components/RoleForm"
+import PeerRoleForm from "../components/PeerRoleForm"
 import { getApi } from "../../../api"
 import { handleAppEvents, useAppSelector } from "../../../store"
 import type { PeerRole } from "../../../api/Api"
@@ -29,7 +29,7 @@ export default function NewPeerRole() {
     <Container>
       <Stack mb="md">
         <Title order={1}>New Role</Title>
-        <RoleForm onSubmit={handleSubmit} defaultCircle={defaultCircle} />
+        <PeerRoleForm onSubmit={handleSubmit} defaultCircle={defaultCircle} />
       </Stack>
     </Container>
   )
